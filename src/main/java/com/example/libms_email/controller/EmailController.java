@@ -3,6 +3,7 @@ package com.example.libms_email.controller;
 
 import com.example.libms_email.dto.EmailRequestDto;
 import com.example.libms_email.service.EmailService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,7 @@ public class EmailController {
     private final EmailService emailService;
 
     @PostMapping("/send-email")
-    public ResponseEntity<Void> sendEmail(@RequestBody EmailRequestDto request) {
+    public ResponseEntity<Void> sendEmail(@Valid @RequestBody EmailRequestDto request) {
         emailService.sendEmail(request);
         return ResponseEntity.ok().build();
     }
