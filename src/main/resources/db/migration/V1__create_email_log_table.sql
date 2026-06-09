@@ -1,7 +1,7 @@
 CREATE TABLE email_logs (
     id               BIGSERIAL       NOT NULL,
-    from_address     VARCHAR(255)    NOT NULL,
-    to_address       VARCHAR(255)    NOT NULL,
+    from_email     VARCHAR(255)    NOT NULL,
+    to_email       VARCHAR(255)    NOT NULL,
     subject          VARCHAR(255)    NOT NULL,
     text             TEXT,
     sent_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
